@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFB3D9 0%, #FFCCE5 50%, #E6CCFF 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 35px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            border: 3px solid #FFCCE5;
+        }
+
+        h1 {
+            color: #D980B5;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #FFB3D9 0%, #FFCCE5 100%);
+            color: #D980B5;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 179, 217, 0.5);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #F0D9FF 0%, #E6CCFF 100%);
+            color: #B591D9;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #E6CCFF 0%, #D9B3FF 100%);
+            transform: translateY(-2px);
+        }
+
+        .celebration {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .heart {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pleading {
+            display: none;
+            font-size: 1.5em;
+            color: #D980B5;
+            margin-top: 20px;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="question">
+            <h1>Would you make me the happiest person in the world by being mine? 💖</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+            <div class="pleading" id="pleading">Please? 🥺</div>
+        </div>
+
+        <div class="celebration" id="celebration">
+            <div class="heart">❤️</div>
+            <h1>You just made me the happiest person alive! 🎉</h1>
+            <p style="font-size: 1.3em; color: #D980B5; margin-top: 20px;">I love you so much! 💕</p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const celebration = document.getElementById('celebration');
+        const pleading = document.getElementById('pleading');
+        const heading = question.querySelector('h1');
+
+        let noCount = 0;
+
+        yesBtn.addEventListener('click', () => {
+            question.style.display = 'none';
+            celebration.style.display = 'block';
+        });
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            pleading.style.display = 'block';
+            
+            setTimeout(() => {
+                pleading.style.display = 'none';
+            }, 1000);
+
+            const messages = [
+                "Please? 🥺",
+                "Pretty please? 🙏",
+                "Please please please? 💕",
+                "I'm begging you! 😢",
+                "Just say yes! 💖",
+                "You know you want to! 😊",
+                "Come on... please? 🥺",
+                "I'll be so happy! 💕",
+                "Please reconsider! 🙏"
+            ];
+
+            pleading.textContent = messages[Math.min(noCount - 1, messages.length - 1)];
+        });
+    </script>
+</body>
+</html>
